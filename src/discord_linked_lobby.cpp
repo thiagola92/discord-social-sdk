@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -35,15 +34,11 @@ void DiscordLinkedLobby::set_lobby_id(int64_t lobby_id) {
 
 // Binding.
 void DiscordLinkedLobby::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("application_id"),
-			&DiscordLinkedLobby::application_id);
+	ClassDB::bind_method(D_METHOD("application_id"), &DiscordLinkedLobby::application_id);
 
-	ClassDB::bind_method(D_METHOD("lobby_id"),
-			&DiscordLinkedLobby::lobby_id);
+	ClassDB::bind_method(D_METHOD("lobby_id"), &DiscordLinkedLobby::lobby_id);
 
-	ClassDB::bind_method(D_METHOD("set_application_id", "application_id"),
-			&DiscordLinkedLobby::set_application_id);
+	ClassDB::bind_method(D_METHOD("set_application_id", "application_id"), &DiscordLinkedLobby::set_application_id);
 
-	ClassDB::bind_method(D_METHOD("set_lobby_id", "lobby_id"),
-			&DiscordLinkedLobby::set_lobby_id);
+	ClassDB::bind_method(D_METHOD("set_lobby_id", "lobby_id"), &DiscordLinkedLobby::set_lobby_id);
 }

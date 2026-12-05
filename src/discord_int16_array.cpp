@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -28,13 +27,10 @@ int64_t DiscordInt16Array::size() {
 // Binding.
 void DiscordInt16Array::_bind_methods() {
 	{
-		ClassDB::bind_method(D_METHOD("get_value", "index"),
-				&DiscordInt16Array::get_value);
+		ClassDB::bind_method(D_METHOD("get_value", "index"), &DiscordInt16Array::get_value);
 
-		ClassDB::bind_method(D_METHOD("set_value", "index", "value"),
-				&DiscordInt16Array::set_value);
+		ClassDB::bind_method(D_METHOD("set_value", "index", "value"), &DiscordInt16Array::set_value);
 
-		ClassDB::bind_method(D_METHOD("size"),
-				&DiscordInt16Array::size);
+		ClassDB::bind_method(D_METHOD("size"), &DiscordInt16Array::size);
 	}
 }

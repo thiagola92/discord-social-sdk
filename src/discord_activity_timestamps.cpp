@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -35,15 +34,11 @@ void DiscordActivityTimestamps::set_start(int64_t start) {
 
 // Binding.
 void DiscordActivityTimestamps::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("end"),
-			&DiscordActivityTimestamps::end);
+	ClassDB::bind_method(D_METHOD("end"), &DiscordActivityTimestamps::end);
 
-	ClassDB::bind_method(D_METHOD("set_end", "end"),
-			&DiscordActivityTimestamps::set_end);
+	ClassDB::bind_method(D_METHOD("set_end", "end"), &DiscordActivityTimestamps::set_end);
 
-	ClassDB::bind_method(D_METHOD("set_start", "start"),
-			&DiscordActivityTimestamps::set_start);
+	ClassDB::bind_method(D_METHOD("set_start", "start"), &DiscordActivityTimestamps::set_start);
 
-	ClassDB::bind_method(D_METHOD("start"),
-			&DiscordActivityTimestamps::start);
+	ClassDB::bind_method(D_METHOD("start"), &DiscordActivityTimestamps::start);
 }

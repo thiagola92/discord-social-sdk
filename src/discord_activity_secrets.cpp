@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -22,9 +21,7 @@ void DiscordActivitySecrets::set_join(String join) {
 
 // Binding.
 void DiscordActivitySecrets::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("join"),
-			&DiscordActivitySecrets::join);
+	ClassDB::bind_method(D_METHOD("join"), &DiscordActivitySecrets::join);
 
-	ClassDB::bind_method(D_METHOD("set_join", "join"),
-			&DiscordActivitySecrets::set_join);
+	ClassDB::bind_method(D_METHOD("set_join", "join"), &DiscordActivitySecrets::set_join);
 }

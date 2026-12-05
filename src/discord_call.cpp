@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -21,11 +20,11 @@ DiscordCallStatus::Enum DiscordCall::get_status() {
 	return r1;
 }
 
-DiscordVADThresholdSettings *DiscordCall::get_vad_threshold() {
+DiscordVADThresholdSettings* DiscordCall::get_vad_threshold() {
 	auto r0 = obj->GetVADThreshold();
 
-	discordpp::VADThresholdSettings *r1_t = memnew(discordpp::VADThresholdSettings(std::move(r0)));
-	DiscordVADThresholdSettings *r1 = memnew(DiscordVADThresholdSettings{ r1_t });
+	discordpp::VADThresholdSettings* r1_t = memnew(discordpp::VADThresholdSettings(std::move(r0)));
+	DiscordVADThresholdSettings* r1 = memnew(DiscordVADThresholdSettings{r1_t});
 
 	return r1;
 }
@@ -72,8 +71,8 @@ Variant DiscordCall::get_voice_state_handle(int64_t user_id) {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::VoiceStateHandle *r1_v_t = memnew(discordpp::VoiceStateHandle(std::move(r0_v)));
-		DiscordVoiceStateHandle *r1_v = memnew(DiscordVoiceStateHandle{ r1_v_t });
+		discordpp::VoiceStateHandle* r1_v_t = memnew(discordpp::VoiceStateHandle(std::move(r0_v)));
+		DiscordVoiceStateHandle* r1_v = memnew(DiscordVoiceStateHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -234,84 +233,57 @@ void DiscordCall::set_vad_threshold(bool automatic, real_t threshold) {
 
 // Binding.
 void DiscordCall::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("get_audio_mode"),
-			&DiscordCall::get_audio_mode);
+	ClassDB::bind_method(D_METHOD("get_audio_mode"), &DiscordCall::get_audio_mode);
 
-	ClassDB::bind_method(D_METHOD("get_channel_id"),
-			&DiscordCall::get_channel_id);
+	ClassDB::bind_method(D_METHOD("get_channel_id"), &DiscordCall::get_channel_id);
 
-	ClassDB::bind_method(D_METHOD("get_guild_id"),
-			&DiscordCall::get_guild_id);
+	ClassDB::bind_method(D_METHOD("get_guild_id"), &DiscordCall::get_guild_id);
 
-	ClassDB::bind_method(D_METHOD("get_local_mute", "user_id"),
-			&DiscordCall::get_local_mute);
+	ClassDB::bind_method(D_METHOD("get_local_mute", "user_id"), &DiscordCall::get_local_mute);
 
-	ClassDB::bind_method(D_METHOD("get_participant_volume", "user_id"),
-			&DiscordCall::get_participant_volume);
+	ClassDB::bind_method(D_METHOD("get_participant_volume", "user_id"), &DiscordCall::get_participant_volume);
 
-	ClassDB::bind_method(D_METHOD("get_participants"),
-			&DiscordCall::get_participants);
+	ClassDB::bind_method(D_METHOD("get_participants"), &DiscordCall::get_participants);
 
-	ClassDB::bind_method(D_METHOD("get_ptt_active"),
-			&DiscordCall::get_ptt_active);
+	ClassDB::bind_method(D_METHOD("get_ptt_active"), &DiscordCall::get_ptt_active);
 
-	ClassDB::bind_method(D_METHOD("get_ptt_release_delay"),
-			&DiscordCall::get_ptt_release_delay);
+	ClassDB::bind_method(D_METHOD("get_ptt_release_delay"), &DiscordCall::get_ptt_release_delay);
 
-	ClassDB::bind_method(D_METHOD("get_self_deaf"),
-			&DiscordCall::get_self_deaf);
+	ClassDB::bind_method(D_METHOD("get_self_deaf"), &DiscordCall::get_self_deaf);
 
-	ClassDB::bind_method(D_METHOD("get_self_mute"),
-			&DiscordCall::get_self_mute);
+	ClassDB::bind_method(D_METHOD("get_self_mute"), &DiscordCall::get_self_mute);
 
-	ClassDB::bind_method(D_METHOD("get_status"),
-			&DiscordCall::get_status);
+	ClassDB::bind_method(D_METHOD("get_status"), &DiscordCall::get_status);
 
-	ClassDB::bind_method(D_METHOD("get_vad_threshold"),
-			&DiscordCall::get_vad_threshold);
+	ClassDB::bind_method(D_METHOD("get_vad_threshold"), &DiscordCall::get_vad_threshold);
 
-	ClassDB::bind_method(D_METHOD("get_voice_state_handle", "user_id"),
-			&DiscordCall::get_voice_state_handle);
+	ClassDB::bind_method(D_METHOD("get_voice_state_handle", "user_id"), &DiscordCall::get_voice_state_handle);
 
-	ClassDB::bind_method(D_METHOD("set_audio_mode", "audio_mode"),
-			&DiscordCall::set_audio_mode);
+	ClassDB::bind_method(D_METHOD("set_audio_mode", "audio_mode"), &DiscordCall::set_audio_mode);
 
-	ClassDB::bind_method(D_METHOD("set_local_mute", "user_id", "mute"),
-			&DiscordCall::set_local_mute);
+	ClassDB::bind_method(D_METHOD("set_local_mute", "user_id", "mute"), &DiscordCall::set_local_mute);
 
-	ClassDB::bind_method(D_METHOD("set_on_voice_state_changed_callback", "cb"),
-			&DiscordCall::set_on_voice_state_changed_callback);
+	ClassDB::bind_method(D_METHOD("set_on_voice_state_changed_callback", "cb"), &DiscordCall::set_on_voice_state_changed_callback);
 
-	ClassDB::bind_method(D_METHOD("set_participant_changed_callback", "cb"),
-			&DiscordCall::set_participant_changed_callback);
+	ClassDB::bind_method(D_METHOD("set_participant_changed_callback", "cb"), &DiscordCall::set_participant_changed_callback);
 
-	ClassDB::bind_method(D_METHOD("set_participant_volume", "user_id", "volume"),
-			&DiscordCall::set_participant_volume);
+	ClassDB::bind_method(D_METHOD("set_participant_volume", "user_id", "volume"), &DiscordCall::set_participant_volume);
 
-	ClassDB::bind_method(D_METHOD("set_ptt_active", "active"),
-			&DiscordCall::set_ptt_active);
+	ClassDB::bind_method(D_METHOD("set_ptt_active", "active"), &DiscordCall::set_ptt_active);
 
-	ClassDB::bind_method(D_METHOD("set_ptt_release_delay", "release_delay_ms"),
-			&DiscordCall::set_ptt_release_delay);
+	ClassDB::bind_method(D_METHOD("set_ptt_release_delay", "release_delay_ms"), &DiscordCall::set_ptt_release_delay);
 
-	ClassDB::bind_method(D_METHOD("set_self_deaf", "deaf"),
-			&DiscordCall::set_self_deaf);
+	ClassDB::bind_method(D_METHOD("set_self_deaf", "deaf"), &DiscordCall::set_self_deaf);
 
-	ClassDB::bind_method(D_METHOD("set_self_mute", "mute"),
-			&DiscordCall::set_self_mute);
+	ClassDB::bind_method(D_METHOD("set_self_mute", "mute"), &DiscordCall::set_self_mute);
 
-	ClassDB::bind_method(D_METHOD("set_speaking_status_changed_callback", "cb"),
-			&DiscordCall::set_speaking_status_changed_callback);
+	ClassDB::bind_method(D_METHOD("set_speaking_status_changed_callback", "cb"), &DiscordCall::set_speaking_status_changed_callback);
 
-	ClassDB::bind_method(D_METHOD("set_status_changed_callback", "cb"),
-			&DiscordCall::set_status_changed_callback);
+	ClassDB::bind_method(D_METHOD("set_status_changed_callback", "cb"), &DiscordCall::set_status_changed_callback);
 
-	ClassDB::bind_method(D_METHOD("set_vad_threshold", "automatic", "threshold"),
-			&DiscordCall::set_vad_threshold);
+	ClassDB::bind_method(D_METHOD("set_vad_threshold", "automatic", "threshold"), &DiscordCall::set_vad_threshold);
 
-	ClassDB::bind_static_method("DiscordCall", D_METHOD("error_to_string", "type"),
-			&DiscordCall::error_to_string);
+	ClassDB::bind_static_method("DiscordCall", D_METHOD("error_to_string", "type"), &DiscordCall::error_to_string);
 
-	ClassDB::bind_static_method("DiscordCall", D_METHOD("status_to_string", "type"),
-			&DiscordCall::status_to_string);
+	ClassDB::bind_static_method("DiscordCall", D_METHOD("status_to_string", "type"), &DiscordCall::status_to_string);
 }

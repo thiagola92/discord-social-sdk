@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -29,8 +28,8 @@ Variant DiscordLobbyMemberHandle::user() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::UserHandle *r1_v_t = memnew(discordpp::UserHandle(std::move(r0_v)));
-		DiscordUserHandle *r1_v = memnew(DiscordUserHandle{ r1_v_t });
+		discordpp::UserHandle* r1_v_t = memnew(discordpp::UserHandle(std::move(r0_v)));
+		DiscordUserHandle* r1_v = memnew(DiscordUserHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -66,18 +65,13 @@ int64_t DiscordLobbyMemberHandle::id() {
 
 // Binding.
 void DiscordLobbyMemberHandle::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("can_link_lobby"),
-			&DiscordLobbyMemberHandle::can_link_lobby);
+	ClassDB::bind_method(D_METHOD("can_link_lobby"), &DiscordLobbyMemberHandle::can_link_lobby);
 
-	ClassDB::bind_method(D_METHOD("connected"),
-			&DiscordLobbyMemberHandle::connected);
+	ClassDB::bind_method(D_METHOD("connected"), &DiscordLobbyMemberHandle::connected);
 
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordLobbyMemberHandle::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordLobbyMemberHandle::id);
 
-	ClassDB::bind_method(D_METHOD("metadata"),
-			&DiscordLobbyMemberHandle::metadata);
+	ClassDB::bind_method(D_METHOD("metadata"), &DiscordLobbyMemberHandle::metadata);
 
-	ClassDB::bind_method(D_METHOD("user"),
-			&DiscordLobbyMemberHandle::user);
+	ClassDB::bind_method(D_METHOD("user"), &DiscordLobbyMemberHandle::user);
 }

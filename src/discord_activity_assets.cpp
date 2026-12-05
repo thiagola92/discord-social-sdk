@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -205,45 +204,31 @@ void DiscordActivityAssets::set_small_url(Variant small_url) {
 
 // Binding.
 void DiscordActivityAssets::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("invite_cover_image"),
-			&DiscordActivityAssets::invite_cover_image);
+	ClassDB::bind_method(D_METHOD("invite_cover_image"), &DiscordActivityAssets::invite_cover_image);
 
-	ClassDB::bind_method(D_METHOD("large_image"),
-			&DiscordActivityAssets::large_image);
+	ClassDB::bind_method(D_METHOD("large_image"), &DiscordActivityAssets::large_image);
 
-	ClassDB::bind_method(D_METHOD("large_text"),
-			&DiscordActivityAssets::large_text);
+	ClassDB::bind_method(D_METHOD("large_text"), &DiscordActivityAssets::large_text);
 
-	ClassDB::bind_method(D_METHOD("large_url"),
-			&DiscordActivityAssets::large_url);
+	ClassDB::bind_method(D_METHOD("large_url"), &DiscordActivityAssets::large_url);
 
-	ClassDB::bind_method(D_METHOD("set_invite_cover_image", "invite_cover_image"),
-			&DiscordActivityAssets::set_invite_cover_image);
+	ClassDB::bind_method(D_METHOD("set_invite_cover_image", "invite_cover_image"), &DiscordActivityAssets::set_invite_cover_image);
 
-	ClassDB::bind_method(D_METHOD("set_large_image", "large_image"),
-			&DiscordActivityAssets::set_large_image);
+	ClassDB::bind_method(D_METHOD("set_large_image", "large_image"), &DiscordActivityAssets::set_large_image);
 
-	ClassDB::bind_method(D_METHOD("set_large_text", "large_text"),
-			&DiscordActivityAssets::set_large_text);
+	ClassDB::bind_method(D_METHOD("set_large_text", "large_text"), &DiscordActivityAssets::set_large_text);
 
-	ClassDB::bind_method(D_METHOD("set_large_url", "large_url"),
-			&DiscordActivityAssets::set_large_url);
+	ClassDB::bind_method(D_METHOD("set_large_url", "large_url"), &DiscordActivityAssets::set_large_url);
 
-	ClassDB::bind_method(D_METHOD("set_small_image", "small_image"),
-			&DiscordActivityAssets::set_small_image);
+	ClassDB::bind_method(D_METHOD("set_small_image", "small_image"), &DiscordActivityAssets::set_small_image);
 
-	ClassDB::bind_method(D_METHOD("set_small_text", "small_text"),
-			&DiscordActivityAssets::set_small_text);
+	ClassDB::bind_method(D_METHOD("set_small_text", "small_text"), &DiscordActivityAssets::set_small_text);
 
-	ClassDB::bind_method(D_METHOD("set_small_url", "small_url"),
-			&DiscordActivityAssets::set_small_url);
+	ClassDB::bind_method(D_METHOD("set_small_url", "small_url"), &DiscordActivityAssets::set_small_url);
 
-	ClassDB::bind_method(D_METHOD("small_image"),
-			&DiscordActivityAssets::small_image);
+	ClassDB::bind_method(D_METHOD("small_image"), &DiscordActivityAssets::small_image);
 
-	ClassDB::bind_method(D_METHOD("small_text"),
-			&DiscordActivityAssets::small_text);
+	ClassDB::bind_method(D_METHOD("small_text"), &DiscordActivityAssets::small_text);
 
-	ClassDB::bind_method(D_METHOD("small_url"),
-			&DiscordActivityAssets::small_url);
+	ClassDB::bind_method(D_METHOD("small_url"), &DiscordActivityAssets::small_url);
 }

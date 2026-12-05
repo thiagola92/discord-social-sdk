@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -280,9 +279,7 @@ String Discord::enum_to_string(int64_t value, int64_t enum_id) {
 
 // Binding.
 void Discord::_bind_methods() {
-	ClassDB::bind_static_method("Discord", D_METHOD("run_callbacks"),
-			&Discord::run_callbacks);
+	ClassDB::bind_static_method("Discord", D_METHOD("run_callbacks"), &Discord::run_callbacks);
 
-	ClassDB::bind_static_method("Discord", D_METHOD("enum_to_string", "value", "enum_id"),
-			&Discord::enum_to_string);
+	ClassDB::bind_static_method("Discord", D_METHOD("enum_to_string", "value", "enum_id"), &Discord::enum_to_string);
 }

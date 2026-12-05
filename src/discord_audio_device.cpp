@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -21,7 +20,7 @@ String DiscordAudioDevice::name() {
 	return r1;
 }
 
-bool DiscordAudioDevice::equals(DiscordAudioDevice *rhs) {
+bool DiscordAudioDevice::equals(DiscordAudioDevice* rhs) {
 	discordpp::AudioDevice p0 = *rhs->unwrap();
 	auto r0 = obj->Equals(p0);
 
@@ -57,24 +56,17 @@ void DiscordAudioDevice::set_name(String name) {
 
 // Binding.
 void DiscordAudioDevice::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("equals", "rhs"),
-			&DiscordAudioDevice::equals);
+	ClassDB::bind_method(D_METHOD("equals", "rhs"), &DiscordAudioDevice::equals);
 
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordAudioDevice::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordAudioDevice::id);
 
-	ClassDB::bind_method(D_METHOD("is_default"),
-			&DiscordAudioDevice::is_default);
+	ClassDB::bind_method(D_METHOD("is_default"), &DiscordAudioDevice::is_default);
 
-	ClassDB::bind_method(D_METHOD("name"),
-			&DiscordAudioDevice::name);
+	ClassDB::bind_method(D_METHOD("name"), &DiscordAudioDevice::name);
 
-	ClassDB::bind_method(D_METHOD("set_id", "id"),
-			&DiscordAudioDevice::set_id);
+	ClassDB::bind_method(D_METHOD("set_id", "id"), &DiscordAudioDevice::set_id);
 
-	ClassDB::bind_method(D_METHOD("set_is_default", "is_default"),
-			&DiscordAudioDevice::set_is_default);
+	ClassDB::bind_method(D_METHOD("set_is_default", "is_default"), &DiscordAudioDevice::set_is_default);
 
-	ClassDB::bind_method(D_METHOD("set_name", "name"),
-			&DiscordAudioDevice::set_name);
+	ClassDB::bind_method(D_METHOD("set_name", "name"), &DiscordAudioDevice::set_name);
 }

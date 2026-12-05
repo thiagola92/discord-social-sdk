@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -48,21 +47,15 @@ void DiscordLinkedChannel::set_name(String name) {
 
 // Binding.
 void DiscordLinkedChannel::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("guild_id"),
-			&DiscordLinkedChannel::guild_id);
+	ClassDB::bind_method(D_METHOD("guild_id"), &DiscordLinkedChannel::guild_id);
 
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordLinkedChannel::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordLinkedChannel::id);
 
-	ClassDB::bind_method(D_METHOD("name"),
-			&DiscordLinkedChannel::name);
+	ClassDB::bind_method(D_METHOD("name"), &DiscordLinkedChannel::name);
 
-	ClassDB::bind_method(D_METHOD("set_guild_id", "guild_id"),
-			&DiscordLinkedChannel::set_guild_id);
+	ClassDB::bind_method(D_METHOD("set_guild_id", "guild_id"), &DiscordLinkedChannel::set_guild_id);
 
-	ClassDB::bind_method(D_METHOD("set_id", "id"),
-			&DiscordLinkedChannel::set_id);
+	ClassDB::bind_method(D_METHOD("set_id", "id"), &DiscordLinkedChannel::set_id);
 
-	ClassDB::bind_method(D_METHOD("set_name", "name"),
-			&DiscordLinkedChannel::set_name);
+	ClassDB::bind_method(D_METHOD("set_name", "name"), &DiscordLinkedChannel::set_name);
 }

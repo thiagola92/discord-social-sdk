@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -139,63 +138,43 @@ void DiscordVoiceSettings::set_self_mute(bool self_mute) {
 
 // Binding.
 void DiscordVoiceSettings::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("automatic_gain_control"),
-			&DiscordVoiceSettings::automatic_gain_control);
+	ClassDB::bind_method(D_METHOD("automatic_gain_control"), &DiscordVoiceSettings::automatic_gain_control);
 
-	ClassDB::bind_method(D_METHOD("echo_cancellation"),
-			&DiscordVoiceSettings::echo_cancellation);
+	ClassDB::bind_method(D_METHOD("echo_cancellation"), &DiscordVoiceSettings::echo_cancellation);
 
-	ClassDB::bind_method(D_METHOD("input_mode"),
-			&DiscordVoiceSettings::input_mode);
+	ClassDB::bind_method(D_METHOD("input_mode"), &DiscordVoiceSettings::input_mode);
 
-	ClassDB::bind_method(D_METHOD("input_volume"),
-			&DiscordVoiceSettings::input_volume);
+	ClassDB::bind_method(D_METHOD("input_volume"), &DiscordVoiceSettings::input_volume);
 
-	ClassDB::bind_method(D_METHOD("noise_cancellation"),
-			&DiscordVoiceSettings::noise_cancellation);
+	ClassDB::bind_method(D_METHOD("noise_cancellation"), &DiscordVoiceSettings::noise_cancellation);
 
-	ClassDB::bind_method(D_METHOD("noise_suppression"),
-			&DiscordVoiceSettings::noise_suppression);
+	ClassDB::bind_method(D_METHOD("noise_suppression"), &DiscordVoiceSettings::noise_suppression);
 
-	ClassDB::bind_method(D_METHOD("output_volume"),
-			&DiscordVoiceSettings::output_volume);
+	ClassDB::bind_method(D_METHOD("output_volume"), &DiscordVoiceSettings::output_volume);
 
-	ClassDB::bind_method(D_METHOD("ptt_key"),
-			&DiscordVoiceSettings::ptt_key);
+	ClassDB::bind_method(D_METHOD("ptt_key"), &DiscordVoiceSettings::ptt_key);
 
-	ClassDB::bind_method(D_METHOD("self_deaf"),
-			&DiscordVoiceSettings::self_deaf);
+	ClassDB::bind_method(D_METHOD("self_deaf"), &DiscordVoiceSettings::self_deaf);
 
-	ClassDB::bind_method(D_METHOD("self_mute"),
-			&DiscordVoiceSettings::self_mute);
+	ClassDB::bind_method(D_METHOD("self_mute"), &DiscordVoiceSettings::self_mute);
 
-	ClassDB::bind_method(D_METHOD("set_automatic_gain_control", "automatic_gain_control"),
-			&DiscordVoiceSettings::set_automatic_gain_control);
+	ClassDB::bind_method(D_METHOD("set_automatic_gain_control", "automatic_gain_control"), &DiscordVoiceSettings::set_automatic_gain_control);
 
-	ClassDB::bind_method(D_METHOD("set_echo_cancellation", "echo_cancellation"),
-			&DiscordVoiceSettings::set_echo_cancellation);
+	ClassDB::bind_method(D_METHOD("set_echo_cancellation", "echo_cancellation"), &DiscordVoiceSettings::set_echo_cancellation);
 
-	ClassDB::bind_method(D_METHOD("set_input_mode", "input_mode"),
-			&DiscordVoiceSettings::set_input_mode);
+	ClassDB::bind_method(D_METHOD("set_input_mode", "input_mode"), &DiscordVoiceSettings::set_input_mode);
 
-	ClassDB::bind_method(D_METHOD("set_input_volume", "input_volume"),
-			&DiscordVoiceSettings::set_input_volume);
+	ClassDB::bind_method(D_METHOD("set_input_volume", "input_volume"), &DiscordVoiceSettings::set_input_volume);
 
-	ClassDB::bind_method(D_METHOD("set_noise_cancellation", "noise_cancellation"),
-			&DiscordVoiceSettings::set_noise_cancellation);
+	ClassDB::bind_method(D_METHOD("set_noise_cancellation", "noise_cancellation"), &DiscordVoiceSettings::set_noise_cancellation);
 
-	ClassDB::bind_method(D_METHOD("set_noise_suppression", "noise_suppression"),
-			&DiscordVoiceSettings::set_noise_suppression);
+	ClassDB::bind_method(D_METHOD("set_noise_suppression", "noise_suppression"), &DiscordVoiceSettings::set_noise_suppression);
 
-	ClassDB::bind_method(D_METHOD("set_output_volume", "output_volume"),
-			&DiscordVoiceSettings::set_output_volume);
+	ClassDB::bind_method(D_METHOD("set_output_volume", "output_volume"), &DiscordVoiceSettings::set_output_volume);
 
-	ClassDB::bind_method(D_METHOD("set_ptt_key", "ptt_key"),
-			&DiscordVoiceSettings::set_ptt_key);
+	ClassDB::bind_method(D_METHOD("set_ptt_key", "ptt_key"), &DiscordVoiceSettings::set_ptt_key);
 
-	ClassDB::bind_method(D_METHOD("set_self_deaf", "self_deaf"),
-			&DiscordVoiceSettings::set_self_deaf);
+	ClassDB::bind_method(D_METHOD("set_self_deaf", "self_deaf"), &DiscordVoiceSettings::set_self_deaf);
 
-	ClassDB::bind_method(D_METHOD("set_self_mute", "self_mute"),
-			&DiscordVoiceSettings::set_self_mute);
+	ClassDB::bind_method(D_METHOD("set_self_mute", "self_mute"), &DiscordVoiceSettings::set_self_mute);
 }

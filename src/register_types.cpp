@@ -1,5 +1,5 @@
-
 #include "register_types.h"
+
 #include "discord_classes.h"
 #include "discord_enum.h"
 #include "gdextension_interface.h"
@@ -95,19 +95,17 @@ void uninitialize_module(ModuleInitializationLevel p_level) {
 }
 
 extern "C" {
-// Initialization.
-GDExtensionBool GDE_EXPORT
-initialize_extension(GDExtensionInterfaceGetProcAddress p_get_proc_address,
-		const GDExtensionClassLibraryPtr p_library,
-		GDExtensionInitialization *r_initialization) {
-	godot::GDExtensionBinding::InitObject init_obj(p_get_proc_address, p_library,
-			r_initialization);
+	// Initialization.
+	GDExtensionBool GDE_EXPORT
+	initialize_extension(GDExtensionInterfaceGetProcAddress p_get_proc_address, const GDExtensionClassLibraryPtr p_library, GDExtensionInitialization* r_initialization) {
+		godot::GDExtensionBinding::InitObject init_obj(p_get_proc_address, p_library, r_initialization);
 
-	init_obj.register_initializer(initialize_module);
-	init_obj.register_terminator(uninitialize_module);
-	init_obj.set_minimum_library_initialization_level(
-			MODULE_INITIALIZATION_LEVEL_SCENE);
+		init_obj.register_initializer(initialize_module);
+		init_obj.register_terminator(uninitialize_module);
+		init_obj.set_minimum_library_initialization_level(
+			MODULE_INITIALIZATION_LEVEL_SCENE
+		);
 
-	return init_obj.init();
-}
+		return init_obj.init();
+	}
 }

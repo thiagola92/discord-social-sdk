@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -59,8 +58,8 @@ Variant DiscordMessageHandle::additional_content() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::AdditionalContent *r1_v_t = memnew(discordpp::AdditionalContent(std::move(r0_v)));
-		DiscordAdditionalContent *r1_v = memnew(DiscordAdditionalContent{ r1_v_t });
+		discordpp::AdditionalContent* r1_v_t = memnew(discordpp::AdditionalContent(std::move(r0_v)));
+		DiscordAdditionalContent* r1_v = memnew(DiscordAdditionalContent{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -110,8 +109,8 @@ Variant DiscordMessageHandle::author() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::UserHandle *r1_v_t = memnew(discordpp::UserHandle(std::move(r0_v)));
-		DiscordUserHandle *r1_v = memnew(DiscordUserHandle{ r1_v_t });
+		discordpp::UserHandle* r1_v_t = memnew(discordpp::UserHandle(std::move(r0_v)));
+		DiscordUserHandle* r1_v = memnew(DiscordUserHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -129,8 +128,8 @@ Variant DiscordMessageHandle::channel() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::ChannelHandle *r1_v_t = memnew(discordpp::ChannelHandle(std::move(r0_v)));
-		DiscordChannelHandle *r1_v = memnew(DiscordChannelHandle{ r1_v_t });
+		discordpp::ChannelHandle* r1_v_t = memnew(discordpp::ChannelHandle(std::move(r0_v)));
+		DiscordChannelHandle* r1_v = memnew(DiscordChannelHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -164,8 +163,8 @@ Variant DiscordMessageHandle::lobby() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::LobbyHandle *r1_v_t = memnew(discordpp::LobbyHandle(std::move(r0_v)));
-		DiscordLobbyHandle *r1_v = memnew(DiscordLobbyHandle{ r1_v_t });
+		discordpp::LobbyHandle* r1_v_t = memnew(discordpp::LobbyHandle(std::move(r0_v)));
+		DiscordLobbyHandle* r1_v = memnew(DiscordLobbyHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -183,8 +182,8 @@ Variant DiscordMessageHandle::recipient() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::UserHandle *r1_v_t = memnew(discordpp::UserHandle(std::move(r0_v)));
-		DiscordUserHandle *r1_v = memnew(DiscordUserHandle{ r1_v_t });
+		discordpp::UserHandle* r1_v_t = memnew(discordpp::UserHandle(std::move(r0_v)));
+		DiscordUserHandle* r1_v = memnew(DiscordUserHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -252,60 +251,41 @@ int64_t DiscordMessageHandle::sent_timestamp() {
 
 // Binding.
 void DiscordMessageHandle::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("additional_content"),
-			&DiscordMessageHandle::additional_content);
+	ClassDB::bind_method(D_METHOD("additional_content"), &DiscordMessageHandle::additional_content);
 
-	ClassDB::bind_method(D_METHOD("additional_name"),
-			&DiscordMessageHandle::additional_name);
+	ClassDB::bind_method(D_METHOD("additional_name"), &DiscordMessageHandle::additional_name);
 
-	ClassDB::bind_method(D_METHOD("application_id"),
-			&DiscordMessageHandle::application_id);
+	ClassDB::bind_method(D_METHOD("application_id"), &DiscordMessageHandle::application_id);
 
-	ClassDB::bind_method(D_METHOD("author"),
-			&DiscordMessageHandle::author);
+	ClassDB::bind_method(D_METHOD("author"), &DiscordMessageHandle::author);
 
-	ClassDB::bind_method(D_METHOD("author_id"),
-			&DiscordMessageHandle::author_id);
+	ClassDB::bind_method(D_METHOD("author_id"), &DiscordMessageHandle::author_id);
 
-	ClassDB::bind_method(D_METHOD("channel"),
-			&DiscordMessageHandle::channel);
+	ClassDB::bind_method(D_METHOD("channel"), &DiscordMessageHandle::channel);
 
-	ClassDB::bind_method(D_METHOD("channel_id"),
-			&DiscordMessageHandle::channel_id);
+	ClassDB::bind_method(D_METHOD("channel_id"), &DiscordMessageHandle::channel_id);
 
-	ClassDB::bind_method(D_METHOD("content"),
-			&DiscordMessageHandle::content);
+	ClassDB::bind_method(D_METHOD("content"), &DiscordMessageHandle::content);
 
-	ClassDB::bind_method(D_METHOD("disclosure_type"),
-			&DiscordMessageHandle::disclosure_type);
+	ClassDB::bind_method(D_METHOD("disclosure_type"), &DiscordMessageHandle::disclosure_type);
 
-	ClassDB::bind_method(D_METHOD("edited_timestamp"),
-			&DiscordMessageHandle::edited_timestamp);
+	ClassDB::bind_method(D_METHOD("edited_timestamp"), &DiscordMessageHandle::edited_timestamp);
 
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordMessageHandle::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordMessageHandle::id);
 
-	ClassDB::bind_method(D_METHOD("lobby"),
-			&DiscordMessageHandle::lobby);
+	ClassDB::bind_method(D_METHOD("lobby"), &DiscordMessageHandle::lobby);
 
-	ClassDB::bind_method(D_METHOD("metadata"),
-			&DiscordMessageHandle::metadata);
+	ClassDB::bind_method(D_METHOD("metadata"), &DiscordMessageHandle::metadata);
 
-	ClassDB::bind_method(D_METHOD("moderation_metadata"),
-			&DiscordMessageHandle::moderation_metadata);
+	ClassDB::bind_method(D_METHOD("moderation_metadata"), &DiscordMessageHandle::moderation_metadata);
 
-	ClassDB::bind_method(D_METHOD("raw_content"),
-			&DiscordMessageHandle::raw_content);
+	ClassDB::bind_method(D_METHOD("raw_content"), &DiscordMessageHandle::raw_content);
 
-	ClassDB::bind_method(D_METHOD("recipient"),
-			&DiscordMessageHandle::recipient);
+	ClassDB::bind_method(D_METHOD("recipient"), &DiscordMessageHandle::recipient);
 
-	ClassDB::bind_method(D_METHOD("recipient_id"),
-			&DiscordMessageHandle::recipient_id);
+	ClassDB::bind_method(D_METHOD("recipient_id"), &DiscordMessageHandle::recipient_id);
 
-	ClassDB::bind_method(D_METHOD("sent_from_game"),
-			&DiscordMessageHandle::sent_from_game);
+	ClassDB::bind_method(D_METHOD("sent_from_game"), &DiscordMessageHandle::sent_from_game);
 
-	ClassDB::bind_method(D_METHOD("sent_timestamp"),
-			&DiscordMessageHandle::sent_timestamp);
+	ClassDB::bind_method(D_METHOD("sent_timestamp"), &DiscordMessageHandle::sent_timestamp);
 }

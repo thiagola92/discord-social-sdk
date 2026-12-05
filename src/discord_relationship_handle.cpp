@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -31,8 +30,8 @@ Variant DiscordRelationshipHandle::user() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::UserHandle *r1_v_t = memnew(discordpp::UserHandle(std::move(r0_v)));
-		DiscordUserHandle *r1_v = memnew(DiscordUserHandle{ r1_v_t });
+		discordpp::UserHandle* r1_v_t = memnew(discordpp::UserHandle(std::move(r0_v)));
+		DiscordUserHandle* r1_v = memnew(DiscordUserHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -60,18 +59,13 @@ int64_t DiscordRelationshipHandle::id() {
 
 // Binding.
 void DiscordRelationshipHandle::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("discord_relationship_type"),
-			&DiscordRelationshipHandle::discord_relationship_type);
+	ClassDB::bind_method(D_METHOD("discord_relationship_type"), &DiscordRelationshipHandle::discord_relationship_type);
 
-	ClassDB::bind_method(D_METHOD("game_relationship_type"),
-			&DiscordRelationshipHandle::game_relationship_type);
+	ClassDB::bind_method(D_METHOD("game_relationship_type"), &DiscordRelationshipHandle::game_relationship_type);
 
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordRelationshipHandle::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordRelationshipHandle::id);
 
-	ClassDB::bind_method(D_METHOD("is_spam_request"),
-			&DiscordRelationshipHandle::is_spam_request);
+	ClassDB::bind_method(D_METHOD("is_spam_request"), &DiscordRelationshipHandle::is_spam_request);
 
-	ClassDB::bind_method(D_METHOD("user"),
-			&DiscordRelationshipHandle::user);
+	ClassDB::bind_method(D_METHOD("user"), &DiscordRelationshipHandle::user);
 }

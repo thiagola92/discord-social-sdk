@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -11,8 +10,8 @@ TypedArray<DiscordLobbyMemberHandle> DiscordLobbyHandle::lobby_members() {
 	TypedArray<DiscordLobbyMemberHandle> r1 = TypedArray<DiscordLobbyMemberHandle>();
 
 	for (auto i : r0) {
-		discordpp::LobbyMemberHandle *r1_t_t = memnew(discordpp::LobbyMemberHandle(std::move(i)));
-		DiscordLobbyMemberHandle *r1_t = memnew(DiscordLobbyMemberHandle{ r1_t_t });
+		discordpp::LobbyMemberHandle* r1_t_t = memnew(discordpp::LobbyMemberHandle(std::move(i)));
+		DiscordLobbyMemberHandle* r1_t = memnew(DiscordLobbyMemberHandle{r1_t_t});
 
 		r1.push_back(r1_t);
 	}
@@ -57,8 +56,8 @@ Variant DiscordLobbyHandle::get_call_info_handle() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::CallInfoHandle *r1_v_t = memnew(discordpp::CallInfoHandle(std::move(r0_v)));
-		DiscordCallInfoHandle *r1_v = memnew(DiscordCallInfoHandle{ r1_v_t });
+		discordpp::CallInfoHandle* r1_v_t = memnew(discordpp::CallInfoHandle(std::move(r0_v)));
+		DiscordCallInfoHandle* r1_v = memnew(DiscordCallInfoHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -77,8 +76,8 @@ Variant DiscordLobbyHandle::get_lobby_member_handle(int64_t member_id) {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::LobbyMemberHandle *r1_v_t = memnew(discordpp::LobbyMemberHandle(std::move(r0_v)));
-		DiscordLobbyMemberHandle *r1_v = memnew(DiscordLobbyMemberHandle{ r1_v_t });
+		discordpp::LobbyMemberHandle* r1_v_t = memnew(discordpp::LobbyMemberHandle(std::move(r0_v)));
+		DiscordLobbyMemberHandle* r1_v = memnew(DiscordLobbyMemberHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -96,8 +95,8 @@ Variant DiscordLobbyHandle::linked_channel() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::LinkedChannel *r1_v_t = memnew(discordpp::LinkedChannel(std::move(r0_v)));
-		DiscordLinkedChannel *r1_v = memnew(DiscordLinkedChannel{ r1_v_t });
+		discordpp::LinkedChannel* r1_v_t = memnew(discordpp::LinkedChannel(std::move(r0_v)));
+		DiscordLinkedChannel* r1_v = memnew(DiscordLinkedChannel{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -117,24 +116,17 @@ int64_t DiscordLobbyHandle::id() {
 
 // Binding.
 void DiscordLobbyHandle::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("get_call_info_handle"),
-			&DiscordLobbyHandle::get_call_info_handle);
+	ClassDB::bind_method(D_METHOD("get_call_info_handle"), &DiscordLobbyHandle::get_call_info_handle);
 
-	ClassDB::bind_method(D_METHOD("get_lobby_member_handle", "member_id"),
-			&DiscordLobbyHandle::get_lobby_member_handle);
+	ClassDB::bind_method(D_METHOD("get_lobby_member_handle", "member_id"), &DiscordLobbyHandle::get_lobby_member_handle);
 
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordLobbyHandle::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordLobbyHandle::id);
 
-	ClassDB::bind_method(D_METHOD("linked_channel"),
-			&DiscordLobbyHandle::linked_channel);
+	ClassDB::bind_method(D_METHOD("linked_channel"), &DiscordLobbyHandle::linked_channel);
 
-	ClassDB::bind_method(D_METHOD("lobby_member_ids"),
-			&DiscordLobbyHandle::lobby_member_ids);
+	ClassDB::bind_method(D_METHOD("lobby_member_ids"), &DiscordLobbyHandle::lobby_member_ids);
 
-	ClassDB::bind_method(D_METHOD("lobby_members"),
-			&DiscordLobbyHandle::lobby_members);
+	ClassDB::bind_method(D_METHOD("lobby_members"), &DiscordLobbyHandle::lobby_members);
 
-	ClassDB::bind_method(D_METHOD("metadata"),
-			&DiscordLobbyHandle::metadata);
+	ClassDB::bind_method(D_METHOD("metadata"), &DiscordLobbyHandle::metadata);
 }

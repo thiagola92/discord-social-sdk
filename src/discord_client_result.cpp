@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -121,54 +120,37 @@ void DiscordClientResult::set_type(DiscordErrorType::Enum type) {
 
 // Binding.
 void DiscordClientResult::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("error"),
-			&DiscordClientResult::error);
+	ClassDB::bind_method(D_METHOD("error"), &DiscordClientResult::error);
 
-	ClassDB::bind_method(D_METHOD("error_code"),
-			&DiscordClientResult::error_code);
+	ClassDB::bind_method(D_METHOD("error_code"), &DiscordClientResult::error_code);
 
-	ClassDB::bind_method(D_METHOD("response_body"),
-			&DiscordClientResult::response_body);
+	ClassDB::bind_method(D_METHOD("response_body"), &DiscordClientResult::response_body);
 
-	ClassDB::bind_method(D_METHOD("retry_after"),
-			&DiscordClientResult::retry_after);
+	ClassDB::bind_method(D_METHOD("retry_after"), &DiscordClientResult::retry_after);
 
-	ClassDB::bind_method(D_METHOD("retryable"),
-			&DiscordClientResult::retryable);
+	ClassDB::bind_method(D_METHOD("retryable"), &DiscordClientResult::retryable);
 
-	ClassDB::bind_method(D_METHOD("set_error", "error"),
-			&DiscordClientResult::set_error);
+	ClassDB::bind_method(D_METHOD("set_error", "error"), &DiscordClientResult::set_error);
 
-	ClassDB::bind_method(D_METHOD("set_error_code", "error_code"),
-			&DiscordClientResult::set_error_code);
+	ClassDB::bind_method(D_METHOD("set_error_code", "error_code"), &DiscordClientResult::set_error_code);
 
-	ClassDB::bind_method(D_METHOD("set_response_body", "response_body"),
-			&DiscordClientResult::set_response_body);
+	ClassDB::bind_method(D_METHOD("set_response_body", "response_body"), &DiscordClientResult::set_response_body);
 
-	ClassDB::bind_method(D_METHOD("set_retry_after", "retry_after"),
-			&DiscordClientResult::set_retry_after);
+	ClassDB::bind_method(D_METHOD("set_retry_after", "retry_after"), &DiscordClientResult::set_retry_after);
 
-	ClassDB::bind_method(D_METHOD("set_retryable", "retryable"),
-			&DiscordClientResult::set_retryable);
+	ClassDB::bind_method(D_METHOD("set_retryable", "retryable"), &DiscordClientResult::set_retryable);
 
-	ClassDB::bind_method(D_METHOD("set_status", "status"),
-			&DiscordClientResult::set_status);
+	ClassDB::bind_method(D_METHOD("set_status", "status"), &DiscordClientResult::set_status);
 
-	ClassDB::bind_method(D_METHOD("set_successful", "successful"),
-			&DiscordClientResult::set_successful);
+	ClassDB::bind_method(D_METHOD("set_successful", "successful"), &DiscordClientResult::set_successful);
 
-	ClassDB::bind_method(D_METHOD("set_type", "type"),
-			&DiscordClientResult::set_type);
+	ClassDB::bind_method(D_METHOD("set_type", "type"), &DiscordClientResult::set_type);
 
-	ClassDB::bind_method(D_METHOD("status"),
-			&DiscordClientResult::status);
+	ClassDB::bind_method(D_METHOD("status"), &DiscordClientResult::status);
 
-	ClassDB::bind_method(D_METHOD("successful"),
-			&DiscordClientResult::successful);
+	ClassDB::bind_method(D_METHOD("successful"), &DiscordClientResult::successful);
 
-	ClassDB::bind_method(D_METHOD("to_string_discord"),
-			&DiscordClientResult::to_string_discord);
+	ClassDB::bind_method(D_METHOD("to_string_discord"), &DiscordClientResult::to_string_discord);
 
-	ClassDB::bind_method(D_METHOD("type"),
-			&DiscordClientResult::type);
+	ClassDB::bind_method(D_METHOD("type"), &DiscordClientResult::type);
 }

@@ -1,15 +1,14 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
 
 // Functions.
 
-DiscordGuildChannel *DiscordDiscordClientGuildVoiceSnapshot::channel() {
+DiscordGuildChannel* DiscordDiscordClientGuildVoiceSnapshot::channel() {
 	auto r0 = obj->Channel();
 
-	discordpp::GuildChannel *r1_t = memnew(discordpp::GuildChannel(std::move(r0)));
-	DiscordGuildChannel *r1 = memnew(DiscordGuildChannel{ r1_t });
+	discordpp::GuildChannel* r1_t = memnew(discordpp::GuildChannel(std::move(r0)));
+	DiscordGuildChannel* r1 = memnew(DiscordGuildChannel{r1_t});
 
 	return r1;
 }
@@ -20,8 +19,8 @@ TypedArray<DiscordDiscordClientGuildVoiceMember> DiscordDiscordClientGuildVoiceS
 	TypedArray<DiscordDiscordClientGuildVoiceMember> r1 = TypedArray<DiscordDiscordClientGuildVoiceMember>();
 
 	for (auto i : r0) {
-		discordpp::DiscordClientGuildVoiceMember *r1_t_t = memnew(discordpp::DiscordClientGuildVoiceMember(std::move(i)));
-		DiscordDiscordClientGuildVoiceMember *r1_t = memnew(DiscordDiscordClientGuildVoiceMember{ r1_t_t });
+		discordpp::DiscordClientGuildVoiceMember* r1_t_t = memnew(discordpp::DiscordClientGuildVoiceMember(std::move(i)));
+		DiscordDiscordClientGuildVoiceMember* r1_t = memnew(DiscordDiscordClientGuildVoiceMember{r1_t_t});
 
 		r1.push_back(r1_t);
 	}
@@ -45,7 +44,7 @@ bool DiscordDiscordClientGuildVoiceSnapshot::speaking_available() {
 	return r1;
 }
 
-void DiscordDiscordClientGuildVoiceSnapshot::set_channel(DiscordGuildChannel *channel) {
+void DiscordDiscordClientGuildVoiceSnapshot::set_channel(DiscordGuildChannel* channel) {
 	discordpp::GuildChannel p0 = *channel->unwrap();
 	obj->SetChannel(p0);
 }
@@ -64,24 +63,17 @@ void DiscordDiscordClientGuildVoiceSnapshot::set_speaking_available(bool speakin
 
 // Binding.
 void DiscordDiscordClientGuildVoiceSnapshot::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("channel"),
-			&DiscordDiscordClientGuildVoiceSnapshot::channel);
+	ClassDB::bind_method(D_METHOD("channel"), &DiscordDiscordClientGuildVoiceSnapshot::channel);
 
-	ClassDB::bind_method(D_METHOD("members"),
-			&DiscordDiscordClientGuildVoiceSnapshot::members);
+	ClassDB::bind_method(D_METHOD("members"), &DiscordDiscordClientGuildVoiceSnapshot::members);
 
-	ClassDB::bind_method(D_METHOD("selected"),
-			&DiscordDiscordClientGuildVoiceSnapshot::selected);
+	ClassDB::bind_method(D_METHOD("selected"), &DiscordDiscordClientGuildVoiceSnapshot::selected);
 
-	ClassDB::bind_method(D_METHOD("set_channel", "channel"),
-			&DiscordDiscordClientGuildVoiceSnapshot::set_channel);
+	ClassDB::bind_method(D_METHOD("set_channel", "channel"), &DiscordDiscordClientGuildVoiceSnapshot::set_channel);
 
-	ClassDB::bind_method(D_METHOD("set_selected", "selected"),
-			&DiscordDiscordClientGuildVoiceSnapshot::set_selected);
+	ClassDB::bind_method(D_METHOD("set_selected", "selected"), &DiscordDiscordClientGuildVoiceSnapshot::set_selected);
 
-	ClassDB::bind_method(D_METHOD("set_speaking_available", "speaking_available"),
-			&DiscordDiscordClientGuildVoiceSnapshot::set_speaking_available);
+	ClassDB::bind_method(D_METHOD("set_speaking_available", "speaking_available"), &DiscordDiscordClientGuildVoiceSnapshot::set_speaking_available);
 
-	ClassDB::bind_method(D_METHOD("speaking_available"),
-			&DiscordDiscordClientGuildVoiceSnapshot::speaking_available);
+	ClassDB::bind_method(D_METHOD("speaking_available"), &DiscordDiscordClientGuildVoiceSnapshot::speaking_available);
 }

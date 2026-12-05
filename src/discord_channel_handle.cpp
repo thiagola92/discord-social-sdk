@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -46,15 +45,11 @@ int64_t DiscordChannelHandle::id() {
 
 // Binding.
 void DiscordChannelHandle::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordChannelHandle::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordChannelHandle::id);
 
-	ClassDB::bind_method(D_METHOD("name"),
-			&DiscordChannelHandle::name);
+	ClassDB::bind_method(D_METHOD("name"), &DiscordChannelHandle::name);
 
-	ClassDB::bind_method(D_METHOD("recipients"),
-			&DiscordChannelHandle::recipients);
+	ClassDB::bind_method(D_METHOD("recipients"), &DiscordChannelHandle::recipients);
 
-	ClassDB::bind_method(D_METHOD("type"),
-			&DiscordChannelHandle::type);
+	ClassDB::bind_method(D_METHOD("type"), &DiscordChannelHandle::type);
 }

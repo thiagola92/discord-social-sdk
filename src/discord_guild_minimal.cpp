@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -35,15 +34,11 @@ void DiscordGuildMinimal::set_name(String name) {
 
 // Binding.
 void DiscordGuildMinimal::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordGuildMinimal::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordGuildMinimal::id);
 
-	ClassDB::bind_method(D_METHOD("name"),
-			&DiscordGuildMinimal::name);
+	ClassDB::bind_method(D_METHOD("name"), &DiscordGuildMinimal::name);
 
-	ClassDB::bind_method(D_METHOD("set_id", "id"),
-			&DiscordGuildMinimal::set_id);
+	ClassDB::bind_method(D_METHOD("set_id", "id"), &DiscordGuildMinimal::set_id);
 
-	ClassDB::bind_method(D_METHOD("set_name", "name"),
-			&DiscordGuildMinimal::set_name);
+	ClassDB::bind_method(D_METHOD("set_name", "name"), &DiscordGuildMinimal::set_name);
 }

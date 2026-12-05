@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -141,57 +140,39 @@ void DiscordDiscordClientGuildVoiceMember::set_username(String username) {
 
 // Binding.
 void DiscordDiscordClientGuildVoiceMember::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("avatar_hash"),
-			&DiscordDiscordClientGuildVoiceMember::avatar_hash);
+	ClassDB::bind_method(D_METHOD("avatar_hash"), &DiscordDiscordClientGuildVoiceMember::avatar_hash);
 
-	ClassDB::bind_method(D_METHOD("deaf"),
-			&DiscordDiscordClientGuildVoiceMember::deaf);
+	ClassDB::bind_method(D_METHOD("deaf"), &DiscordDiscordClientGuildVoiceMember::deaf);
 
-	ClassDB::bind_method(D_METHOD("display_name"),
-			&DiscordDiscordClientGuildVoiceMember::display_name);
+	ClassDB::bind_method(D_METHOD("display_name"), &DiscordDiscordClientGuildVoiceMember::display_name);
 
-	ClassDB::bind_method(D_METHOD("mute"),
-			&DiscordDiscordClientGuildVoiceMember::mute);
+	ClassDB::bind_method(D_METHOD("mute"), &DiscordDiscordClientGuildVoiceMember::mute);
 
-	ClassDB::bind_method(D_METHOD("self_deaf"),
-			&DiscordDiscordClientGuildVoiceMember::self_deaf);
+	ClassDB::bind_method(D_METHOD("self_deaf"), &DiscordDiscordClientGuildVoiceMember::self_deaf);
 
-	ClassDB::bind_method(D_METHOD("self_mute"),
-			&DiscordDiscordClientGuildVoiceMember::self_mute);
+	ClassDB::bind_method(D_METHOD("self_mute"), &DiscordDiscordClientGuildVoiceMember::self_mute);
 
-	ClassDB::bind_method(D_METHOD("set_avatar_hash", "avatar_hash"),
-			&DiscordDiscordClientGuildVoiceMember::set_avatar_hash);
+	ClassDB::bind_method(D_METHOD("set_avatar_hash", "avatar_hash"), &DiscordDiscordClientGuildVoiceMember::set_avatar_hash);
 
-	ClassDB::bind_method(D_METHOD("set_deaf", "deaf"),
-			&DiscordDiscordClientGuildVoiceMember::set_deaf);
+	ClassDB::bind_method(D_METHOD("set_deaf", "deaf"), &DiscordDiscordClientGuildVoiceMember::set_deaf);
 
-	ClassDB::bind_method(D_METHOD("set_display_name", "display_name"),
-			&DiscordDiscordClientGuildVoiceMember::set_display_name);
+	ClassDB::bind_method(D_METHOD("set_display_name", "display_name"), &DiscordDiscordClientGuildVoiceMember::set_display_name);
 
-	ClassDB::bind_method(D_METHOD("set_mute", "mute"),
-			&DiscordDiscordClientGuildVoiceMember::set_mute);
+	ClassDB::bind_method(D_METHOD("set_mute", "mute"), &DiscordDiscordClientGuildVoiceMember::set_mute);
 
-	ClassDB::bind_method(D_METHOD("set_self_deaf", "self_deaf"),
-			&DiscordDiscordClientGuildVoiceMember::set_self_deaf);
+	ClassDB::bind_method(D_METHOD("set_self_deaf", "self_deaf"), &DiscordDiscordClientGuildVoiceMember::set_self_deaf);
 
-	ClassDB::bind_method(D_METHOD("set_self_mute", "self_mute"),
-			&DiscordDiscordClientGuildVoiceMember::set_self_mute);
+	ClassDB::bind_method(D_METHOD("set_self_mute", "self_mute"), &DiscordDiscordClientGuildVoiceMember::set_self_mute);
 
-	ClassDB::bind_method(D_METHOD("set_speaking", "speaking"),
-			&DiscordDiscordClientGuildVoiceMember::set_speaking);
+	ClassDB::bind_method(D_METHOD("set_speaking", "speaking"), &DiscordDiscordClientGuildVoiceMember::set_speaking);
 
-	ClassDB::bind_method(D_METHOD("set_user_id", "user_id"),
-			&DiscordDiscordClientGuildVoiceMember::set_user_id);
+	ClassDB::bind_method(D_METHOD("set_user_id", "user_id"), &DiscordDiscordClientGuildVoiceMember::set_user_id);
 
-	ClassDB::bind_method(D_METHOD("set_username", "username"),
-			&DiscordDiscordClientGuildVoiceMember::set_username);
+	ClassDB::bind_method(D_METHOD("set_username", "username"), &DiscordDiscordClientGuildVoiceMember::set_username);
 
-	ClassDB::bind_method(D_METHOD("speaking"),
-			&DiscordDiscordClientGuildVoiceMember::speaking);
+	ClassDB::bind_method(D_METHOD("speaking"), &DiscordDiscordClientGuildVoiceMember::speaking);
 
-	ClassDB::bind_method(D_METHOD("user_id"),
-			&DiscordDiscordClientGuildVoiceMember::user_id);
+	ClassDB::bind_method(D_METHOD("user_id"), &DiscordDiscordClientGuildVoiceMember::user_id);
 
-	ClassDB::bind_method(D_METHOD("username"),
-			&DiscordDiscordClientGuildVoiceMember::username);
+	ClassDB::bind_method(D_METHOD("username"), &DiscordDiscordClientGuildVoiceMember::username);
 }

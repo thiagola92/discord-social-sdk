@@ -1,15 +1,14 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
 
 // Functions.
 
-DiscordRelationshipHandle *DiscordUserHandle::relationship() {
+DiscordRelationshipHandle* DiscordUserHandle::relationship() {
 	auto r0 = obj->Relationship();
 
-	discordpp::RelationshipHandle *r1_t = memnew(discordpp::RelationshipHandle(std::move(r0)));
-	DiscordRelationshipHandle *r1 = memnew(DiscordRelationshipHandle{ r1_t });
+	discordpp::RelationshipHandle* r1_t = memnew(discordpp::RelationshipHandle(std::move(r0)));
+	DiscordRelationshipHandle* r1 = memnew(DiscordRelationshipHandle{r1_t});
 
 	return r1;
 }
@@ -63,8 +62,8 @@ TypedArray<DiscordUserApplicationProfileHandle> DiscordUserHandle::user_applicat
 	TypedArray<DiscordUserApplicationProfileHandle> r1 = TypedArray<DiscordUserApplicationProfileHandle>();
 
 	for (auto i : r0) {
-		discordpp::UserApplicationProfileHandle *r1_t_t = memnew(discordpp::UserApplicationProfileHandle(std::move(i)));
-		DiscordUserApplicationProfileHandle *r1_t = memnew(DiscordUserApplicationProfileHandle{ r1_t_t });
+		discordpp::UserApplicationProfileHandle* r1_t_t = memnew(discordpp::UserApplicationProfileHandle(std::move(i)));
+		DiscordUserApplicationProfileHandle* r1_t = memnew(DiscordUserApplicationProfileHandle{r1_t_t});
 
 		r1.push_back(r1_t);
 	}
@@ -98,8 +97,8 @@ Variant DiscordUserHandle::game_activity() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::Activity *r1_v_t = memnew(discordpp::Activity(std::move(r0_v)));
-		DiscordActivity *r1_v = memnew(DiscordActivity{ r1_v_t });
+		discordpp::Activity* r1_v_t = memnew(discordpp::Activity(std::move(r0_v)));
+		DiscordActivity* r1_v = memnew(DiscordActivity{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -143,39 +142,27 @@ int64_t DiscordUserHandle::id() {
 
 // Binding.
 void DiscordUserHandle::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("avatar"),
-			&DiscordUserHandle::avatar);
+	ClassDB::bind_method(D_METHOD("avatar"), &DiscordUserHandle::avatar);
 
-	ClassDB::bind_method(D_METHOD("avatar_url", "animated_type", "static_type"),
-			&DiscordUserHandle::avatar_url);
+	ClassDB::bind_method(D_METHOD("avatar_url", "animated_type", "static_type"), &DiscordUserHandle::avatar_url);
 
-	ClassDB::bind_method(D_METHOD("display_name"),
-			&DiscordUserHandle::display_name);
+	ClassDB::bind_method(D_METHOD("display_name"), &DiscordUserHandle::display_name);
 
-	ClassDB::bind_method(D_METHOD("game_activity"),
-			&DiscordUserHandle::game_activity);
+	ClassDB::bind_method(D_METHOD("game_activity"), &DiscordUserHandle::game_activity);
 
-	ClassDB::bind_method(D_METHOD("global_name"),
-			&DiscordUserHandle::global_name);
+	ClassDB::bind_method(D_METHOD("global_name"), &DiscordUserHandle::global_name);
 
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordUserHandle::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordUserHandle::id);
 
-	ClassDB::bind_method(D_METHOD("is_provisional"),
-			&DiscordUserHandle::is_provisional);
+	ClassDB::bind_method(D_METHOD("is_provisional"), &DiscordUserHandle::is_provisional);
 
-	ClassDB::bind_method(D_METHOD("relationship"),
-			&DiscordUserHandle::relationship);
+	ClassDB::bind_method(D_METHOD("relationship"), &DiscordUserHandle::relationship);
 
-	ClassDB::bind_method(D_METHOD("status"),
-			&DiscordUserHandle::status);
+	ClassDB::bind_method(D_METHOD("status"), &DiscordUserHandle::status);
 
-	ClassDB::bind_method(D_METHOD("user_application_profiles"),
-			&DiscordUserHandle::user_application_profiles);
+	ClassDB::bind_method(D_METHOD("user_application_profiles"), &DiscordUserHandle::user_application_profiles);
 
-	ClassDB::bind_method(D_METHOD("username"),
-			&DiscordUserHandle::username);
+	ClassDB::bind_method(D_METHOD("username"), &DiscordUserHandle::username);
 
-	ClassDB::bind_static_method("DiscordUserHandle", D_METHOD("avatar_type_to_string", "type"),
-			&DiscordUserHandle::avatar_type_to_string);
+	ClassDB::bind_static_method("DiscordUserHandle", D_METHOD("avatar_type_to_string", "type"), &DiscordUserHandle::avatar_type_to_string);
 }

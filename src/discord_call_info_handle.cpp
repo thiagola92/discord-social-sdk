@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -29,8 +28,8 @@ Variant DiscordCallInfoHandle::get_voice_state_handle(int64_t user_id) {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::VoiceStateHandle *r1_v_t = memnew(discordpp::VoiceStateHandle(std::move(r0_v)));
-		DiscordVoiceStateHandle *r1_v = memnew(DiscordVoiceStateHandle{ r1_v_t });
+		discordpp::VoiceStateHandle* r1_v_t = memnew(discordpp::VoiceStateHandle(std::move(r0_v)));
+		DiscordVoiceStateHandle* r1_v = memnew(DiscordVoiceStateHandle{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -58,15 +57,11 @@ int64_t DiscordCallInfoHandle::guild_id() {
 
 // Binding.
 void DiscordCallInfoHandle::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("channel_id"),
-			&DiscordCallInfoHandle::channel_id);
+	ClassDB::bind_method(D_METHOD("channel_id"), &DiscordCallInfoHandle::channel_id);
 
-	ClassDB::bind_method(D_METHOD("get_participants"),
-			&DiscordCallInfoHandle::get_participants);
+	ClassDB::bind_method(D_METHOD("get_participants"), &DiscordCallInfoHandle::get_participants);
 
-	ClassDB::bind_method(D_METHOD("get_voice_state_handle", "user_id"),
-			&DiscordCallInfoHandle::get_voice_state_handle);
+	ClassDB::bind_method(D_METHOD("get_voice_state_handle", "user_id"), &DiscordCallInfoHandle::get_voice_state_handle);
 
-	ClassDB::bind_method(D_METHOD("guild_id"),
-			&DiscordCallInfoHandle::guild_id);
+	ClassDB::bind_method(D_METHOD("guild_id"), &DiscordCallInfoHandle::guild_id);
 }

@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -25,9 +24,7 @@ bool DiscordVoiceStateHandle::self_mute() {
 
 // Binding.
 void DiscordVoiceStateHandle::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("self_deaf"),
-			&DiscordVoiceStateHandle::self_deaf);
+	ClassDB::bind_method(D_METHOD("self_deaf"), &DiscordVoiceStateHandle::self_deaf);
 
-	ClassDB::bind_method(D_METHOD("self_mute"),
-			&DiscordVoiceStateHandle::self_mute);
+	ClassDB::bind_method(D_METHOD("self_mute"), &DiscordVoiceStateHandle::self_mute);
 }

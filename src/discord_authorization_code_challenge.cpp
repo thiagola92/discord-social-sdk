@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -35,15 +34,11 @@ void DiscordAuthorizationCodeChallenge::set_method(DiscordAuthenticationCodeChal
 
 // Binding.
 void DiscordAuthorizationCodeChallenge::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("challenge"),
-			&DiscordAuthorizationCodeChallenge::challenge);
+	ClassDB::bind_method(D_METHOD("challenge"), &DiscordAuthorizationCodeChallenge::challenge);
 
-	ClassDB::bind_method(D_METHOD("method"),
-			&DiscordAuthorizationCodeChallenge::method);
+	ClassDB::bind_method(D_METHOD("method"), &DiscordAuthorizationCodeChallenge::method);
 
-	ClassDB::bind_method(D_METHOD("set_challenge", "challenge"),
-			&DiscordAuthorizationCodeChallenge::set_challenge);
+	ClassDB::bind_method(D_METHOD("set_challenge", "challenge"), &DiscordAuthorizationCodeChallenge::set_challenge);
 
-	ClassDB::bind_method(D_METHOD("set_method", "method"),
-			&DiscordAuthorizationCodeChallenge::set_method);
+	ClassDB::bind_method(D_METHOD("set_method", "method"), &DiscordAuthorizationCodeChallenge::set_method);
 }

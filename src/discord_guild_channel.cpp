@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -31,8 +30,8 @@ Variant DiscordGuildChannel::linked_lobby() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::LinkedLobby *r1_v_t = memnew(discordpp::LinkedLobby(std::move(r0_v)));
-		DiscordLinkedLobby *r1_v = memnew(DiscordLinkedLobby{ r1_v_t });
+		discordpp::LinkedLobby* r1_v_t = memnew(discordpp::LinkedLobby(std::move(r0_v)));
+		DiscordLinkedLobby* r1_v = memnew(DiscordLinkedLobby{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -107,9 +106,9 @@ void DiscordGuildChannel::set_linked_lobby(Variant linked_lobby) {
 	std::optional<discordpp::LinkedLobby> p0;
 
 	if (linked_lobby.get_type() == Variant::OBJECT) {
-		DiscordLinkedLobby *p0_t = Object::cast_to<DiscordLinkedLobby>(linked_lobby);
+		DiscordLinkedLobby* p0_t = Object::cast_to<DiscordLinkedLobby>(linked_lobby);
 		ERR_FAIL_NULL_MSG(p0_t, "Failed to convert to DiscordLinkedLobby");
-		p0 = std::optional<discordpp::LinkedLobby>{ *p0_t->unwrap() };
+		p0 = std::optional<discordpp::LinkedLobby>{*p0_t->unwrap()};
 
 	} else if (linked_lobby.get_type() != Variant::NIL) {
 		ERR_PRINT("Invalid type passed as argument");
@@ -149,51 +148,35 @@ void DiscordGuildChannel::set_type(DiscordChannelType::Enum type) {
 
 // Binding.
 void DiscordGuildChannel::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordGuildChannel::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordGuildChannel::id);
 
-	ClassDB::bind_method(D_METHOD("is_linkable"),
-			&DiscordGuildChannel::is_linkable);
+	ClassDB::bind_method(D_METHOD("is_linkable"), &DiscordGuildChannel::is_linkable);
 
-	ClassDB::bind_method(D_METHOD("is_viewable_and_writeable_by_all_members"),
-			&DiscordGuildChannel::is_viewable_and_writeable_by_all_members);
+	ClassDB::bind_method(D_METHOD("is_viewable_and_writeable_by_all_members"), &DiscordGuildChannel::is_viewable_and_writeable_by_all_members);
 
-	ClassDB::bind_method(D_METHOD("linked_lobby"),
-			&DiscordGuildChannel::linked_lobby);
+	ClassDB::bind_method(D_METHOD("linked_lobby"), &DiscordGuildChannel::linked_lobby);
 
-	ClassDB::bind_method(D_METHOD("name"),
-			&DiscordGuildChannel::name);
+	ClassDB::bind_method(D_METHOD("name"), &DiscordGuildChannel::name);
 
-	ClassDB::bind_method(D_METHOD("parent_id"),
-			&DiscordGuildChannel::parent_id);
+	ClassDB::bind_method(D_METHOD("parent_id"), &DiscordGuildChannel::parent_id);
 
-	ClassDB::bind_method(D_METHOD("position"),
-			&DiscordGuildChannel::position);
+	ClassDB::bind_method(D_METHOD("position"), &DiscordGuildChannel::position);
 
-	ClassDB::bind_method(D_METHOD("set_id", "id"),
-			&DiscordGuildChannel::set_id);
+	ClassDB::bind_method(D_METHOD("set_id", "id"), &DiscordGuildChannel::set_id);
 
-	ClassDB::bind_method(D_METHOD("set_is_linkable", "is_linkable"),
-			&DiscordGuildChannel::set_is_linkable);
+	ClassDB::bind_method(D_METHOD("set_is_linkable", "is_linkable"), &DiscordGuildChannel::set_is_linkable);
 
-	ClassDB::bind_method(D_METHOD("set_is_viewable_and_writeable_by_all_members", "is_viewable_and_writeable_by_all_members"),
-			&DiscordGuildChannel::set_is_viewable_and_writeable_by_all_members);
+	ClassDB::bind_method(D_METHOD("set_is_viewable_and_writeable_by_all_members", "is_viewable_and_writeable_by_all_members"), &DiscordGuildChannel::set_is_viewable_and_writeable_by_all_members);
 
-	ClassDB::bind_method(D_METHOD("set_linked_lobby", "linked_lobby"),
-			&DiscordGuildChannel::set_linked_lobby);
+	ClassDB::bind_method(D_METHOD("set_linked_lobby", "linked_lobby"), &DiscordGuildChannel::set_linked_lobby);
 
-	ClassDB::bind_method(D_METHOD("set_name", "name"),
-			&DiscordGuildChannel::set_name);
+	ClassDB::bind_method(D_METHOD("set_name", "name"), &DiscordGuildChannel::set_name);
 
-	ClassDB::bind_method(D_METHOD("set_parent_id", "parent_id"),
-			&DiscordGuildChannel::set_parent_id);
+	ClassDB::bind_method(D_METHOD("set_parent_id", "parent_id"), &DiscordGuildChannel::set_parent_id);
 
-	ClassDB::bind_method(D_METHOD("set_position", "position"),
-			&DiscordGuildChannel::set_position);
+	ClassDB::bind_method(D_METHOD("set_position", "position"), &DiscordGuildChannel::set_position);
 
-	ClassDB::bind_method(D_METHOD("set_type", "type"),
-			&DiscordGuildChannel::set_type);
+	ClassDB::bind_method(D_METHOD("set_type", "type"), &DiscordGuildChannel::set_type);
 
-	ClassDB::bind_method(D_METHOD("type"),
-			&DiscordGuildChannel::type);
+	ClassDB::bind_method(D_METHOD("type"), &DiscordGuildChannel::type);
 }

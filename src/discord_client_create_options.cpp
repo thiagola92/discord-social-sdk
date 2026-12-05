@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -89,33 +88,23 @@ void DiscordClientCreateOptions::set_web_base(String web_base) {
 
 // Binding.
 void DiscordClientCreateOptions::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("api_base"),
-			&DiscordClientCreateOptions::api_base);
+	ClassDB::bind_method(D_METHOD("api_base"), &DiscordClientCreateOptions::api_base);
 
-	ClassDB::bind_method(D_METHOD("cpu_affinity_mask"),
-			&DiscordClientCreateOptions::cpu_affinity_mask);
+	ClassDB::bind_method(D_METHOD("cpu_affinity_mask"), &DiscordClientCreateOptions::cpu_affinity_mask);
 
-	ClassDB::bind_method(D_METHOD("experimental_android_prevent_comms_for_bluetooth"),
-			&DiscordClientCreateOptions::experimental_android_prevent_comms_for_bluetooth);
+	ClassDB::bind_method(D_METHOD("experimental_android_prevent_comms_for_bluetooth"), &DiscordClientCreateOptions::experimental_android_prevent_comms_for_bluetooth);
 
-	ClassDB::bind_method(D_METHOD("experimental_audio_system"),
-			&DiscordClientCreateOptions::experimental_audio_system);
+	ClassDB::bind_method(D_METHOD("experimental_audio_system"), &DiscordClientCreateOptions::experimental_audio_system);
 
-	ClassDB::bind_method(D_METHOD("set_api_base", "api_base"),
-			&DiscordClientCreateOptions::set_api_base);
+	ClassDB::bind_method(D_METHOD("set_api_base", "api_base"), &DiscordClientCreateOptions::set_api_base);
 
-	ClassDB::bind_method(D_METHOD("set_cpu_affinity_mask", "cpu_affinity_mask"),
-			&DiscordClientCreateOptions::set_cpu_affinity_mask);
+	ClassDB::bind_method(D_METHOD("set_cpu_affinity_mask", "cpu_affinity_mask"), &DiscordClientCreateOptions::set_cpu_affinity_mask);
 
-	ClassDB::bind_method(D_METHOD("set_experimental_android_prevent_comms_for_bluetooth", "experimental_android_prevent_comms_for_bluetooth"),
-			&DiscordClientCreateOptions::set_experimental_android_prevent_comms_for_bluetooth);
+	ClassDB::bind_method(D_METHOD("set_experimental_android_prevent_comms_for_bluetooth", "experimental_android_prevent_comms_for_bluetooth"), &DiscordClientCreateOptions::set_experimental_android_prevent_comms_for_bluetooth);
 
-	ClassDB::bind_method(D_METHOD("set_experimental_audio_system", "experimental_audio_system"),
-			&DiscordClientCreateOptions::set_experimental_audio_system);
+	ClassDB::bind_method(D_METHOD("set_experimental_audio_system", "experimental_audio_system"), &DiscordClientCreateOptions::set_experimental_audio_system);
 
-	ClassDB::bind_method(D_METHOD("set_web_base", "web_base"),
-			&DiscordClientCreateOptions::set_web_base);
+	ClassDB::bind_method(D_METHOD("set_web_base", "web_base"), &DiscordClientCreateOptions::set_web_base);
 
-	ClassDB::bind_method(D_METHOD("web_base"),
-			&DiscordClientCreateOptions::web_base);
+	ClassDB::bind_method(D_METHOD("web_base"), &DiscordClientCreateOptions::web_base);
 }

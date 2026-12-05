@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -38,7 +37,7 @@ Variant DiscordAdditionalContent::title() {
 	return r1;
 }
 
-bool DiscordAdditionalContent::equals(DiscordAdditionalContent *rhs) {
+bool DiscordAdditionalContent::equals(DiscordAdditionalContent* rhs) {
 	discordpp::AdditionalContent p0 = *rhs->unwrap();
 	auto r0 = obj->Equals(p0);
 
@@ -81,27 +80,19 @@ void DiscordAdditionalContent::set_type(DiscordAdditionalContentType::Enum type)
 
 // Binding.
 void DiscordAdditionalContent::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("count"),
-			&DiscordAdditionalContent::count);
+	ClassDB::bind_method(D_METHOD("count"), &DiscordAdditionalContent::count);
 
-	ClassDB::bind_method(D_METHOD("equals", "rhs"),
-			&DiscordAdditionalContent::equals);
+	ClassDB::bind_method(D_METHOD("equals", "rhs"), &DiscordAdditionalContent::equals);
 
-	ClassDB::bind_method(D_METHOD("set_count", "count"),
-			&DiscordAdditionalContent::set_count);
+	ClassDB::bind_method(D_METHOD("set_count", "count"), &DiscordAdditionalContent::set_count);
 
-	ClassDB::bind_method(D_METHOD("set_title", "title"),
-			&DiscordAdditionalContent::set_title);
+	ClassDB::bind_method(D_METHOD("set_title", "title"), &DiscordAdditionalContent::set_title);
 
-	ClassDB::bind_method(D_METHOD("set_type", "type"),
-			&DiscordAdditionalContent::set_type);
+	ClassDB::bind_method(D_METHOD("set_type", "type"), &DiscordAdditionalContent::set_type);
 
-	ClassDB::bind_method(D_METHOD("title"),
-			&DiscordAdditionalContent::title);
+	ClassDB::bind_method(D_METHOD("title"), &DiscordAdditionalContent::title);
 
-	ClassDB::bind_method(D_METHOD("type"),
-			&DiscordAdditionalContent::type);
+	ClassDB::bind_method(D_METHOD("type"), &DiscordAdditionalContent::type);
 
-	ClassDB::bind_static_method("DiscordAdditionalContent", D_METHOD("type_to_string", "type"),
-			&DiscordAdditionalContent::type_to_string);
+	ClassDB::bind_static_method("DiscordAdditionalContent", D_METHOD("type_to_string", "type"), &DiscordAdditionalContent::type_to_string);
 }

@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -61,27 +60,19 @@ void DiscordActivityParty::set_privacy(DiscordActivityPartyPrivacy::Enum privacy
 
 // Binding.
 void DiscordActivityParty::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("current_size"),
-			&DiscordActivityParty::current_size);
+	ClassDB::bind_method(D_METHOD("current_size"), &DiscordActivityParty::current_size);
 
-	ClassDB::bind_method(D_METHOD("id"),
-			&DiscordActivityParty::id);
+	ClassDB::bind_method(D_METHOD("id"), &DiscordActivityParty::id);
 
-	ClassDB::bind_method(D_METHOD("max_size"),
-			&DiscordActivityParty::max_size);
+	ClassDB::bind_method(D_METHOD("max_size"), &DiscordActivityParty::max_size);
 
-	ClassDB::bind_method(D_METHOD("privacy"),
-			&DiscordActivityParty::privacy);
+	ClassDB::bind_method(D_METHOD("privacy"), &DiscordActivityParty::privacy);
 
-	ClassDB::bind_method(D_METHOD("set_current_size", "current_size"),
-			&DiscordActivityParty::set_current_size);
+	ClassDB::bind_method(D_METHOD("set_current_size", "current_size"), &DiscordActivityParty::set_current_size);
 
-	ClassDB::bind_method(D_METHOD("set_id", "id"),
-			&DiscordActivityParty::set_id);
+	ClassDB::bind_method(D_METHOD("set_id", "id"), &DiscordActivityParty::set_id);
 
-	ClassDB::bind_method(D_METHOD("set_max_size", "max_size"),
-			&DiscordActivityParty::set_max_size);
+	ClassDB::bind_method(D_METHOD("set_max_size", "max_size"), &DiscordActivityParty::set_max_size);
 
-	ClassDB::bind_method(D_METHOD("set_privacy", "privacy"),
-			&DiscordActivityParty::set_privacy);
+	ClassDB::bind_method(D_METHOD("set_privacy", "privacy"), &DiscordActivityParty::set_privacy);
 }

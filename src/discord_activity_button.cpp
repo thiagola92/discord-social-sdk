@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -35,15 +34,11 @@ void DiscordActivityButton::set_url(String url) {
 
 // Binding.
 void DiscordActivityButton::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("label"),
-			&DiscordActivityButton::label);
+	ClassDB::bind_method(D_METHOD("label"), &DiscordActivityButton::label);
 
-	ClassDB::bind_method(D_METHOD("set_label", "label"),
-			&DiscordActivityButton::set_label);
+	ClassDB::bind_method(D_METHOD("set_label", "label"), &DiscordActivityButton::set_label);
 
-	ClassDB::bind_method(D_METHOD("set_url", "url"),
-			&DiscordActivityButton::set_url);
+	ClassDB::bind_method(D_METHOD("set_url", "url"), &DiscordActivityButton::set_url);
 
-	ClassDB::bind_method(D_METHOD("url"),
-			&DiscordActivityButton::url);
+	ClassDB::bind_method(D_METHOD("url"), &DiscordActivityButton::url);
 }

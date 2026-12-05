@@ -1,4 +1,3 @@
-
 #include "discord_classes.h"
 
 using namespace godot;
@@ -35,8 +34,8 @@ TypedArray<DiscordActivityButton> DiscordActivity::get_buttons() {
 	TypedArray<DiscordActivityButton> r1 = TypedArray<DiscordActivityButton>();
 
 	for (auto i : r0) {
-		discordpp::ActivityButton *r1_t_t = memnew(discordpp::ActivityButton(std::move(i)));
-		DiscordActivityButton *r1_t = memnew(DiscordActivityButton{ r1_t_t });
+		discordpp::ActivityButton* r1_t_t = memnew(discordpp::ActivityButton(std::move(i)));
+		DiscordActivityButton* r1_t = memnew(DiscordActivityButton{r1_t_t});
 
 		r1.push_back(r1_t);
 	}
@@ -70,8 +69,8 @@ Variant DiscordActivity::assets() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::ActivityAssets *r1_v_t = memnew(discordpp::ActivityAssets(std::move(r0_v)));
-		DiscordActivityAssets *r1_v = memnew(DiscordActivityAssets{ r1_v_t });
+		discordpp::ActivityAssets* r1_v_t = memnew(discordpp::ActivityAssets(std::move(r0_v)));
+		DiscordActivityAssets* r1_v = memnew(DiscordActivityAssets{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -137,8 +136,8 @@ Variant DiscordActivity::party() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::ActivityParty *r1_v_t = memnew(discordpp::ActivityParty(std::move(r0_v)));
-		DiscordActivityParty *r1_v = memnew(DiscordActivityParty{ r1_v_t });
+		discordpp::ActivityParty* r1_v_t = memnew(discordpp::ActivityParty(std::move(r0_v)));
+		DiscordActivityParty* r1_v = memnew(DiscordActivityParty{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -156,8 +155,8 @@ Variant DiscordActivity::secrets() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::ActivitySecrets *r1_v_t = memnew(discordpp::ActivitySecrets(std::move(r0_v)));
-		DiscordActivitySecrets *r1_v = memnew(DiscordActivitySecrets{ r1_v_t });
+		discordpp::ActivitySecrets* r1_v_t = memnew(discordpp::ActivitySecrets(std::move(r0_v)));
+		DiscordActivitySecrets* r1_v = memnew(DiscordActivitySecrets{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -223,8 +222,8 @@ Variant DiscordActivity::timestamps() {
 	} else {
 		auto r0_v = r0.value();
 
-		discordpp::ActivityTimestamps *r1_v_t = memnew(discordpp::ActivityTimestamps(std::move(r0_v)));
-		DiscordActivityTimestamps *r1_v = memnew(DiscordActivityTimestamps{ r1_v_t });
+		discordpp::ActivityTimestamps* r1_v_t = memnew(discordpp::ActivityTimestamps(std::move(r0_v)));
+		DiscordActivityTimestamps* r1_v = memnew(DiscordActivityTimestamps{r1_v_t});
 
 		r1 = Variant(r1_v);
 	}
@@ -232,7 +231,7 @@ Variant DiscordActivity::timestamps() {
 	return r1;
 }
 
-bool DiscordActivity::equals(DiscordActivity *other) {
+bool DiscordActivity::equals(DiscordActivity* other) {
 	discordpp::Activity p0 = *other->unwrap();
 	auto r0 = obj->Equals(p0);
 
@@ -241,7 +240,7 @@ bool DiscordActivity::equals(DiscordActivity *other) {
 	return r1;
 }
 
-void DiscordActivity::add_button(DiscordActivityButton *button) {
+void DiscordActivity::add_button(DiscordActivityButton* button) {
 	discordpp::ActivityButton p0 = *button->unwrap();
 	obj->AddButton(p0);
 }
@@ -262,9 +261,9 @@ void DiscordActivity::set_assets(Variant assets) {
 	std::optional<discordpp::ActivityAssets> p0;
 
 	if (assets.get_type() == Variant::OBJECT) {
-		DiscordActivityAssets *p0_t = Object::cast_to<DiscordActivityAssets>(assets);
+		DiscordActivityAssets* p0_t = Object::cast_to<DiscordActivityAssets>(assets);
 		ERR_FAIL_NULL_MSG(p0_t, "Failed to convert to DiscordActivityAssets");
-		p0 = std::optional<discordpp::ActivityAssets>{ *p0_t->unwrap() };
+		p0 = std::optional<discordpp::ActivityAssets>{*p0_t->unwrap()};
 
 	} else if (assets.get_type() != Variant::NIL) {
 		ERR_PRINT("Invalid type passed as argument");
@@ -318,9 +317,9 @@ void DiscordActivity::set_party(Variant party) {
 	std::optional<discordpp::ActivityParty> p0;
 
 	if (party.get_type() == Variant::OBJECT) {
-		DiscordActivityParty *p0_t = Object::cast_to<DiscordActivityParty>(party);
+		DiscordActivityParty* p0_t = Object::cast_to<DiscordActivityParty>(party);
 		ERR_FAIL_NULL_MSG(p0_t, "Failed to convert to DiscordActivityParty");
-		p0 = std::optional<discordpp::ActivityParty>{ *p0_t->unwrap() };
+		p0 = std::optional<discordpp::ActivityParty>{*p0_t->unwrap()};
 
 	} else if (party.get_type() != Variant::NIL) {
 		ERR_PRINT("Invalid type passed as argument");
@@ -333,9 +332,9 @@ void DiscordActivity::set_secrets(Variant secrets) {
 	std::optional<discordpp::ActivitySecrets> p0;
 
 	if (secrets.get_type() == Variant::OBJECT) {
-		DiscordActivitySecrets *p0_t = Object::cast_to<DiscordActivitySecrets>(secrets);
+		DiscordActivitySecrets* p0_t = Object::cast_to<DiscordActivitySecrets>(secrets);
 		ERR_FAIL_NULL_MSG(p0_t, "Failed to convert to DiscordActivitySecrets");
-		p0 = std::optional<discordpp::ActivitySecrets>{ *p0_t->unwrap() };
+		p0 = std::optional<discordpp::ActivitySecrets>{*p0_t->unwrap()};
 
 	} else if (secrets.get_type() != Variant::NIL) {
 		ERR_PRINT("Invalid type passed as argument");
@@ -372,7 +371,7 @@ void DiscordActivity::set_status_display_type(Variant status_display_type) {
 	std::optional<discordpp::StatusDisplayTypes> p0;
 
 	if (status_display_type.get_type() == Variant::OBJECT) {
-		p0 = std::optional<discordpp::StatusDisplayTypes>{ (discordpp::StatusDisplayTypes)(uint64_t)status_display_type };
+		p0 = std::optional<discordpp::StatusDisplayTypes>{(discordpp::StatusDisplayTypes)(uint64_t)status_display_type};
 	} else if (status_display_type.get_type() != Variant::NIL) {
 		ERR_PRINT("Invalid type passed as argument");
 	}
@@ -389,9 +388,9 @@ void DiscordActivity::set_timestamps(Variant timestamps) {
 	std::optional<discordpp::ActivityTimestamps> p0;
 
 	if (timestamps.get_type() == Variant::OBJECT) {
-		DiscordActivityTimestamps *p0_t = Object::cast_to<DiscordActivityTimestamps>(timestamps);
+		DiscordActivityTimestamps* p0_t = Object::cast_to<DiscordActivityTimestamps>(timestamps);
 		ERR_FAIL_NULL_MSG(p0_t, "Failed to convert to DiscordActivityTimestamps");
-		p0 = std::optional<discordpp::ActivityTimestamps>{ *p0_t->unwrap() };
+		p0 = std::optional<discordpp::ActivityTimestamps>{*p0_t->unwrap()};
 
 	} else if (timestamps.get_type() != Variant::NIL) {
 		ERR_PRINT("Invalid type passed as argument");
@@ -409,96 +408,65 @@ void DiscordActivity::set_type(DiscordActivityTypes::Enum type) {
 
 // Binding.
 void DiscordActivity::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("add_button", "button"),
-			&DiscordActivity::add_button);
+	ClassDB::bind_method(D_METHOD("add_button", "button"), &DiscordActivity::add_button);
 
-	ClassDB::bind_method(D_METHOD("application_id"),
-			&DiscordActivity::application_id);
+	ClassDB::bind_method(D_METHOD("application_id"), &DiscordActivity::application_id);
 
-	ClassDB::bind_method(D_METHOD("assets"),
-			&DiscordActivity::assets);
+	ClassDB::bind_method(D_METHOD("assets"), &DiscordActivity::assets);
 
-	ClassDB::bind_method(D_METHOD("details"),
-			&DiscordActivity::details);
+	ClassDB::bind_method(D_METHOD("details"), &DiscordActivity::details);
 
-	ClassDB::bind_method(D_METHOD("details_url"),
-			&DiscordActivity::details_url);
+	ClassDB::bind_method(D_METHOD("details_url"), &DiscordActivity::details_url);
 
-	ClassDB::bind_method(D_METHOD("equals", "other"),
-			&DiscordActivity::equals);
+	ClassDB::bind_method(D_METHOD("equals", "other"), &DiscordActivity::equals);
 
-	ClassDB::bind_method(D_METHOD("get_buttons"),
-			&DiscordActivity::get_buttons);
+	ClassDB::bind_method(D_METHOD("get_buttons"), &DiscordActivity::get_buttons);
 
-	ClassDB::bind_method(D_METHOD("name"),
-			&DiscordActivity::name);
+	ClassDB::bind_method(D_METHOD("name"), &DiscordActivity::name);
 
-	ClassDB::bind_method(D_METHOD("parent_application_id"),
-			&DiscordActivity::parent_application_id);
+	ClassDB::bind_method(D_METHOD("parent_application_id"), &DiscordActivity::parent_application_id);
 
-	ClassDB::bind_method(D_METHOD("party"),
-			&DiscordActivity::party);
+	ClassDB::bind_method(D_METHOD("party"), &DiscordActivity::party);
 
-	ClassDB::bind_method(D_METHOD("secrets"),
-			&DiscordActivity::secrets);
+	ClassDB::bind_method(D_METHOD("secrets"), &DiscordActivity::secrets);
 
-	ClassDB::bind_method(D_METHOD("set_application_id", "application_id"),
-			&DiscordActivity::set_application_id);
+	ClassDB::bind_method(D_METHOD("set_application_id", "application_id"), &DiscordActivity::set_application_id);
 
-	ClassDB::bind_method(D_METHOD("set_assets", "assets"),
-			&DiscordActivity::set_assets);
+	ClassDB::bind_method(D_METHOD("set_assets", "assets"), &DiscordActivity::set_assets);
 
-	ClassDB::bind_method(D_METHOD("set_details", "details"),
-			&DiscordActivity::set_details);
+	ClassDB::bind_method(D_METHOD("set_details", "details"), &DiscordActivity::set_details);
 
-	ClassDB::bind_method(D_METHOD("set_details_url", "details_url"),
-			&DiscordActivity::set_details_url);
+	ClassDB::bind_method(D_METHOD("set_details_url", "details_url"), &DiscordActivity::set_details_url);
 
-	ClassDB::bind_method(D_METHOD("set_name", "name"),
-			&DiscordActivity::set_name);
+	ClassDB::bind_method(D_METHOD("set_name", "name"), &DiscordActivity::set_name);
 
-	ClassDB::bind_method(D_METHOD("set_parent_application_id", "parent_application_id"),
-			&DiscordActivity::set_parent_application_id);
+	ClassDB::bind_method(D_METHOD("set_parent_application_id", "parent_application_id"), &DiscordActivity::set_parent_application_id);
 
-	ClassDB::bind_method(D_METHOD("set_party", "party"),
-			&DiscordActivity::set_party);
+	ClassDB::bind_method(D_METHOD("set_party", "party"), &DiscordActivity::set_party);
 
-	ClassDB::bind_method(D_METHOD("set_secrets", "secrets"),
-			&DiscordActivity::set_secrets);
+	ClassDB::bind_method(D_METHOD("set_secrets", "secrets"), &DiscordActivity::set_secrets);
 
-	ClassDB::bind_method(D_METHOD("set_state", "state"),
-			&DiscordActivity::set_state);
+	ClassDB::bind_method(D_METHOD("set_state", "state"), &DiscordActivity::set_state);
 
-	ClassDB::bind_method(D_METHOD("set_state_url", "state_url"),
-			&DiscordActivity::set_state_url);
+	ClassDB::bind_method(D_METHOD("set_state_url", "state_url"), &DiscordActivity::set_state_url);
 
-	ClassDB::bind_method(D_METHOD("set_status_display_type", "status_display_type"),
-			&DiscordActivity::set_status_display_type);
+	ClassDB::bind_method(D_METHOD("set_status_display_type", "status_display_type"), &DiscordActivity::set_status_display_type);
 
-	ClassDB::bind_method(D_METHOD("set_supported_platforms", "supported_platforms"),
-			&DiscordActivity::set_supported_platforms);
+	ClassDB::bind_method(D_METHOD("set_supported_platforms", "supported_platforms"), &DiscordActivity::set_supported_platforms);
 
-	ClassDB::bind_method(D_METHOD("set_timestamps", "timestamps"),
-			&DiscordActivity::set_timestamps);
+	ClassDB::bind_method(D_METHOD("set_timestamps", "timestamps"), &DiscordActivity::set_timestamps);
 
-	ClassDB::bind_method(D_METHOD("set_type", "type"),
-			&DiscordActivity::set_type);
+	ClassDB::bind_method(D_METHOD("set_type", "type"), &DiscordActivity::set_type);
 
-	ClassDB::bind_method(D_METHOD("state"),
-			&DiscordActivity::state);
+	ClassDB::bind_method(D_METHOD("state"), &DiscordActivity::state);
 
-	ClassDB::bind_method(D_METHOD("state_url"),
-			&DiscordActivity::state_url);
+	ClassDB::bind_method(D_METHOD("state_url"), &DiscordActivity::state_url);
 
-	ClassDB::bind_method(D_METHOD("status_display_type"),
-			&DiscordActivity::status_display_type);
+	ClassDB::bind_method(D_METHOD("status_display_type"), &DiscordActivity::status_display_type);
 
-	ClassDB::bind_method(D_METHOD("supported_platforms"),
-			&DiscordActivity::supported_platforms);
+	ClassDB::bind_method(D_METHOD("supported_platforms"), &DiscordActivity::supported_platforms);
 
-	ClassDB::bind_method(D_METHOD("timestamps"),
-			&DiscordActivity::timestamps);
+	ClassDB::bind_method(D_METHOD("timestamps"), &DiscordActivity::timestamps);
 
-	ClassDB::bind_method(D_METHOD("type"),
-			&DiscordActivity::type);
+	ClassDB::bind_method(D_METHOD("type"), &DiscordActivity::type);
 }
