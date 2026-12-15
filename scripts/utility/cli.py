@@ -22,7 +22,7 @@ def clang_format(filepath: Path) -> None:
         capture_output=True,
     )
 
-    assert process.returncode == 0
+    assert process.returncode == 0, str(process.stderr)
 
     Path(filepath).write_bytes(process.stdout)
 
@@ -40,7 +40,7 @@ def doxygen() -> None:
         capture_output=True,
     )
 
-    assert process.returncode == 0
+    assert process.returncode == 0, str(process.stderr)
 
 
 def doctool() -> None:
@@ -56,4 +56,4 @@ def doctool() -> None:
         capture_output=True,
     )
 
-    assert process.returncode == 0
+    assert process.returncode == 0, str(process.stderr)
