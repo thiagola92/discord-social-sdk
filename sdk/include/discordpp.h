@@ -5008,11 +5008,19 @@ namespace discordpp {
 		bool CanOpenMessageInDiscord(uint64_t messageId);
 
 		/// \brief Deletes the specified message sent by the current user to the specified recipient.
+		///
+		/// Only the author of a message can delete it. If the message does not exist, for example
+		/// because it was already deleted or was never sent, the callback receives a
+		/// `discordpp::ErrorType::HTTPError` error.
 		void DeleteUserMessage(uint64_t recipientId, uint64_t messageId, discordpp::Client::DeleteUserMessageCallback cb);
 
 		/// \brief Edits the specified message sent by the current user to the specified recipient.
 		///
 		/// All of the same restrictions apply as for sending a message, see SendUserMessage for more.
+		///
+		/// Only the author of a message can edit it. If the message does not exist, for example
+		/// because it was deleted or was never sent, the callback receives a
+		/// `discordpp::ErrorType::HTTPError` error.
 		void EditUserMessage(uint64_t recipientId, uint64_t messageId, std::string const& content, discordpp::Client::EditUserMessageCallback cb);
 
 		/// \brief Returns a reference to the Discord channel object for the given ID.
@@ -6990,8 +6998,7 @@ namespace discordpp {
 		return *this;
 	}
 
-	ActivityTimestamps::ActivityTimestamps(Discord_ActivityTimestamps instance, DiscordObjectState state) : instance_(instance),
-																											state_(state) {
+	ActivityTimestamps::ActivityTimestamps(Discord_ActivityTimestamps instance, DiscordObjectState state) : instance_(instance), state_(state) {
 	}
 
 	ActivityTimestamps::ActivityTimestamps() {
@@ -7904,8 +7911,7 @@ namespace discordpp {
 		return *this;
 	}
 
-	AuthorizationCodeChallenge::AuthorizationCodeChallenge(Discord_AuthorizationCodeChallenge instance, DiscordObjectState state) : instance_(instance),
-																																	state_(state) {
+	AuthorizationCodeChallenge::AuthorizationCodeChallenge(Discord_AuthorizationCodeChallenge instance, DiscordObjectState state) : instance_(instance), state_(state) {
 	}
 
 	AuthorizationCodeChallenge::AuthorizationCodeChallenge() {
@@ -8005,8 +8011,7 @@ namespace discordpp {
 		return *this;
 	}
 
-	AuthorizationCodeVerifier::AuthorizationCodeVerifier(Discord_AuthorizationCodeVerifier instance, DiscordObjectState state) : instance_(instance),
-																																 state_(state) {
+	AuthorizationCodeVerifier::AuthorizationCodeVerifier(Discord_AuthorizationCodeVerifier instance, DiscordObjectState state) : instance_(instance), state_(state) {
 	}
 
 	void AuthorizationCodeVerifier::Drop() {
@@ -8307,8 +8312,7 @@ namespace discordpp {
 		return *this;
 	}
 
-	DeviceAuthorizationArgs::DeviceAuthorizationArgs(Discord_DeviceAuthorizationArgs instance, DiscordObjectState state) : instance_(instance),
-																														   state_(state) {
+	DeviceAuthorizationArgs::DeviceAuthorizationArgs(Discord_DeviceAuthorizationArgs instance, DiscordObjectState state) : instance_(instance), state_(state) {
 	}
 
 	DeviceAuthorizationArgs::DeviceAuthorizationArgs() {
@@ -8454,8 +8458,7 @@ namespace discordpp {
 		return *this;
 	}
 
-	VADThresholdSettings::VADThresholdSettings(Discord_VADThresholdSettings instance, DiscordObjectState state) : instance_(instance),
-																												  state_(state) {
+	VADThresholdSettings::VADThresholdSettings(Discord_VADThresholdSettings instance, DiscordObjectState state) : instance_(instance), state_(state) {
 	}
 
 	void VADThresholdSettings::Drop() {
@@ -9345,8 +9348,7 @@ namespace discordpp {
 		return *this;
 	}
 
-	RelationshipHandle::RelationshipHandle(Discord_RelationshipHandle instance, DiscordObjectState state) : instance_(instance),
-																											state_(state) {
+	RelationshipHandle::RelationshipHandle(Discord_RelationshipHandle instance, DiscordObjectState state) : instance_(instance), state_(state) {
 	}
 
 	void RelationshipHandle::Drop() {
@@ -11009,8 +11011,7 @@ namespace discordpp {
 		return *this;
 	}
 
-	UserMessageSummary::UserMessageSummary(Discord_UserMessageSummary instance, DiscordObjectState state) : instance_(instance),
-																											state_(state) {
+	UserMessageSummary::UserMessageSummary(Discord_UserMessageSummary instance, DiscordObjectState state) : instance_(instance), state_(state) {
 	}
 
 	void UserMessageSummary::Drop() {
@@ -11085,8 +11086,7 @@ namespace discordpp {
 		return *this;
 	}
 
-	ClientCreateOptions::ClientCreateOptions(Discord_ClientCreateOptions instance, DiscordObjectState state) : instance_(instance),
-																											   state_(state) {
+	ClientCreateOptions::ClientCreateOptions(Discord_ClientCreateOptions instance, DiscordObjectState state) : instance_(instance), state_(state) {
 	}
 
 	ClientCreateOptions::ClientCreateOptions() {

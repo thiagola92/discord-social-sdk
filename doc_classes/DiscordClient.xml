@@ -247,6 +247,7 @@ func(result: DiscordClientResult, lobby_id: int) -&gt; void: pass
 			<param index="2" name="cb" type="Callable" />
 			<description>
 			Deletes the specified message sent by the current user to the specified recipient.
+			Only the author of a message can delete it. If the message does not exist, for example because it was already deleted or was never sent, the callback receives a [code][enum Discorddiscordpp.ERROR_TYPE::_HTTP_ERROR][/code] error.
 			Parameter [param cb] example:
 [codeblock]
 func(result: DiscordClientResult) -&gt; void: pass
@@ -269,6 +270,7 @@ func(result: DiscordClientResult) -&gt; void: pass
 			<description>
 			Edits the specified message sent by the current user to the specified recipient.
 			All of the same restrictions apply as for sending a message, see SendUserMessage for more.
+Only the author of a message can edit it. If the message does not exist, for example because it was deleted or was never sent, the callback receives a [code][enum Discorddiscordpp.ERROR_TYPE::_HTTP_ERROR][/code] error.
 			Parameter [param cb] example:
 [codeblock]
 func(result: DiscordClientResult) -&gt; void: pass
