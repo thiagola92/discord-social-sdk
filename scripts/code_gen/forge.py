@@ -471,7 +471,7 @@ def forge_overloading_statements(
                 )
             )
 
-        statements.append('return "Not a valid enum_id";')
+        statements.append('return "";')
 
         return "\n".join(statements)
 
