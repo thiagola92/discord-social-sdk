@@ -274,7 +274,7 @@ String Discord::enum_to_string(int64_t value, int64_t enum_id) {
 		return r1;
 	}
 
-	return "Not a valid enum_id";
+	return "";
 }
 
 // Binding.
